@@ -1,0 +1,116 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  padding: 20px;
+  transition: background 0.6s ease;
+}
+
+.container { width: 100%; max-width: 560px; text-align: center; }
+
+.quote-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 44px 32px;
+  color: #f1f5f9;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  animation: fadeIn 0.5s ease;
+}
+
+.quote-icon {
+  font-size: 2.6rem;
+  color: #818cf8;
+  display: block;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+#quoteText {
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.6;
+  margin-bottom: 18px;
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#quoteAuthor {
+  font-size: 1rem;
+  color: #a5b4fc;
+  font-weight: 600;
+  margin-bottom: 28px;
+}
+
+.btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+.btn {
+  border: none;
+  border-radius: 30px;
+  padding: 12px 22px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn:active { transform: scale(0.96); }
+
+.btn-primary {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+}
+.btn-primary:hover { filter: brightness(1.1); }
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  color: #f1f5f9;
+}
+.btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+.share-row { margin-top: 14px; }
+.btn-tweet {
+  background: #1da1f2;
+  color: white;
+  font-size: 0.85rem;
+  padding: 9px 18px;
+}
+.btn-tweet:hover { filter: brightness(1.1); }
+
+.footer-text {
+  margin-top: 20px;
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.copied-msg {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #10b981;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.copied-msg.show { opacity: 1; }
